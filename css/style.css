@@ -1265,11 +1265,11 @@ input[type="range"] {
 /* ==========================================================================
    Ad banner (Right Court SC cross-promotion)
    ========================================================================== */
-.ad-slot {
+.spotlight-slot {
   padding: 44px 0;
 }
 
-.ad-banner {
+.spotlight-card {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1282,13 +1282,13 @@ input[type="range"] {
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.ad-banner:hover {
+.spotlight-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
 
-.ad-banner__label {
+.spotlight-card__label {
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1296,40 +1296,40 @@ input[type="range"] {
   color: var(--ink-faint);
 }
 
-.ad-banner__content {
+.spotlight-card__content {
   display: flex;
   align-items: center;
   gap: 22px;
   flex-wrap: wrap;
 }
 
-.ad-banner__icon {
+.spotlight-card__icon {
   width: 36px;
   height: 36px;
   color: var(--accent);
   flex: none;
 }
 
-.ad-banner__text {
+.spotlight-card__text {
   display: flex;
   flex-direction: column;
   gap: 3px;
   flex: 1 1 260px;
 }
 
-.ad-banner__brand {
+.spotlight-card__brand {
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--ink);
 }
 
-.ad-banner__tagline {
+.spotlight-card__tagline {
   font-size: 0.88rem;
   color: var(--ink-dim);
 }
 
-.ad-banner__cta {
+.spotlight-card__cta {
   flex: none;
   font-weight: 600;
   font-size: 0.85rem;
