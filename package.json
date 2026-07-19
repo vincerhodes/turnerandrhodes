@@ -1,0 +1,16 @@
+{
+  "name": "turnerandrhodes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Turner & Rhodes Solicitors — static demo site. Dev tooling only; the site itself is plain HTML/CSS/JS with no build step.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "playwright test",
+    "shots": "node scripts/screenshots.js",
+    "lighthouse": "node scripts/lighthouse.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "lighthouse": "12.8.2"
+  }
+}

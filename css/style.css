@@ -371,6 +371,11 @@ p {
   .brand__sub {
     display: none;
   }
+  /* No room for the header CTA beside the hamburger at this width — the
+     mobile menu and in-page CTAs carry the "Enquire" path instead. */
+  .nav__actions .btn {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -1410,4 +1415,318 @@ input[type="range"] {
   .bio-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Elevation pass (2026-07) — refinement layer.
+   These rules deliberately live at the end of the cascade and override the
+   base system above, so the upgrade stays a reviewable refinement rather
+   than a rewrite. All colour decisions still route through theme variables,
+   so both Chambers Dark and Reading Room Light stay equally considered.
+   ========================================================================== */
+
+:root {
+  /* Fluid type scale (~1.25 modular) */
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --display-3: clamp(1.8rem, 3vw, 2.5rem);
+  --display-2: clamp(2rem, 4vw, 3rem);
+  --display-1: clamp(2.6rem, 5.2vw, 4.4rem);
+  --measure: 68ch;
+
+  /* Vertical rhythm */
+  --section-gap: clamp(76px, 9vw, 112px);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Faint sheen motif for raised surfaces (theme-aware via --accent) */
+  --card-motif: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) 5%, transparent) 0%,
+    transparent 42%
+  );
+
+  /* Hairline brass top-rule used on cards */
+  --card-top-rule: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 60%, transparent),
+      transparent 70%
+    )
+    top / 100% 2px no-repeat;
+}
+
+/* Deeper hero texture — extra tonal layers on top of the base gradient */
+:root,
+[data-theme="dark"] {
+  --hero-texture: radial-gradient(ellipse 60% 50% at 18% -10%, rgba(212, 175, 90, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(122, 31, 43, 0.3), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 55% 110%, rgba(20, 37, 68, 0.9), transparent 70%),
+    linear-gradient(180deg, #0a1220 0%, #0f1f3d 60%, #0b1526 100%);
+}
+
+[data-theme="light"] {
+  --hero-texture: radial-gradient(ellipse 60% 50% at 18% -10%, rgba(176, 141, 63, 0.32), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(122, 31, 43, 0.14), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 55% 110%, rgba(236, 227, 208, 0.9), transparent 70%),
+    linear-gradient(180deg, #fbf7ee 0%, #ece3d0 60%, #f4efe4 100%);
+}
+
+/* ---- Typography ---- */
+body {
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em;
+}
+
+.hero__title {
+  font-size: var(--display-1);
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+
+.page-header__title {
+  font-size: var(--display-2);
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font-size: var(--display-3);
+  letter-spacing: -0.018em;
+}
+
+.section__header p,
+.page-header__lede,
+.hero__subtitle {
+  max-width: var(--measure);
+}
+
+.section__header--center p {
+  margin-inline: auto;
+}
+
+.hero__subtitle {
+  font-size: var(--text-lg);
+}
+
+/* ---- Spacing rhythm ---- */
+.section {
+  padding: var(--section-gap) 0;
+}
+
+.section__header {
+  margin-bottom: 52px;
+}
+
+.practice-grid,
+.testimonials,
+.team-grid,
+.values-grid {
+  gap: 32px;
+}
+
+.cta-banner {
+  padding: calc(var(--section-gap) * 0.8) 0;
+}
+
+.site-footer {
+  padding: 56px 0 24px;
+}
+
+.footer__grid {
+  gap: 40px 32px;
+  margin-bottom: 32px;
+}
+
+.hero {
+  padding: calc(var(--header-h) + 88px) 0 112px;
+}
+
+/* ---- Motion ---- */
+.reveal {
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.js .reveal {
+  transform: translateY(24px);
+}
+
+.reveal-stagger > * {
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.btn {
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.25s, border-color 0.25s,
+    color 0.25s, box-shadow 0.25s var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.theme-toggle {
+  transition: border-color 0.25s, color 0.25s, transform 0.25s var(--ease-out-expo);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Brass underline grow on text links */
+.practice-card__link,
+.spotlight-card__cta,
+.footer__col a {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out-expo), color 0.2s;
+}
+
+.practice-card__link:hover,
+.spotlight-card:hover .spotlight-card__cta,
+.footer__col a:hover {
+  background-size: 100% 1px;
+}
+
+/* Nav underline grows in instead of appearing instantly */
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.nav__links a:hover::after,
+.nav__links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Focus rings in brass */
+:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--brass) 22%, transparent);
+}
+
+/* Global reduced-motion guard — complements the base guard above by also
+   neutralising delays, pseudo-element animation, and iteration counts. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ---- Components ---- */
+/* Header: slightly deeper glass */
+.site-header {
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+
+/* Buttons: primary carries a soft brass shadow; ghost fills faintly on hover */
+.btn--primary {
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.btn--ghost:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* Raised cards: hairline brass top-rule, faint sheen, lifted hover state */
+.practice-card,
+.testimonial-card {
+  background: var(--card-top-rule), var(--card-motif), var(--bg-raised);
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.3s,
+    box-shadow 0.35s var(--ease-out-expo);
+}
+
+.practice-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.team-card,
+.bio-card {
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.3s,
+    box-shadow 0.35s var(--ease-out-expo);
+}
+
+.team-card:hover,
+.bio-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+/* Stat counters: larger serif numerals with a thin rule beneath */
+.stat {
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.3s,
+    box-shadow 0.35s var(--ease-out-expo);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.stat__value {
+  font-size: clamp(2.4rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stat__value::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--border-strong);
+  margin: 12px auto 2px;
+}
+
+/* Calculator result numeral gets the same serif ceremony */
+.calculator__result-value {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Form fields: soft brass halo on focus */
+.field select:focus,
+.field input:focus,
+.field textarea:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Timeline nodes respond to hover as well as activation */
+.timeline__item:hover::before {
+  border-color: var(--accent);
 }
