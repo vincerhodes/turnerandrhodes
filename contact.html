@@ -7,10 +7,11 @@
 <title>Contact | Turner &amp; Rhodes Solicitors</title>
 <meta name="description" content="Get in touch with Turner &amp; Rhodes Solicitors to discuss a sports, court, or personal injury claim.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/memo.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -152,6 +153,111 @@
     </div>
   </section>
 
+  <section class="section section--alt memo-section">
+    <div class="container">
+      <div class="section__header section__header--center reveal">
+        <span class="eyebrow">For the Record</span>
+        <h2 class="section-title">The Incident Memorandum</h2>
+        <p>Document your incident with the formality it deserves. Complete the particulars below and we shall prepare a formal memorandum suitable for framing, forwarding, or quietly pinning to the club noticeboard.</p>
+      </div>
+
+      <form class="memo-form reveal" id="memo-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="memo-name">Claimant Name</label>
+            <input type="text" id="memo-name" name="memo-name" required autocomplete="name">
+            <span class="form-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="memo-date">Date of Incident</label>
+            <input type="date" id="memo-date" name="memo-date" required>
+            <span class="form-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="memo-venue">Venue / Court</label>
+            <input type="text" id="memo-venue" name="memo-venue" required placeholder="Court 3, Barbican Squash Club">
+            <span class="form-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="memo-type">Nature of Incident</label>
+            <select id="memo-type" name="memo-type" required>
+              <option value="ball-strike">Ball-strike</option>
+              <option value="racquet-strike">Racquet-strike</option>
+              <option value="wall-collision">Wall collision</option>
+              <option value="floor-slip">Floor-slip</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="form-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="field" id="memo-other-field" hidden>
+          <label for="memo-other">Nature of Incident (specify)</label>
+          <input type="text" id="memo-other" name="memo-other" placeholder="e.g. Injury sustained while disputing a let">
+          <span class="form-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="memo-description">Brief Description</label>
+          <textarea id="memo-description" name="memo-description" rows="4" required placeholder="State the facts plainly. We shall supply the gravity."></textarea>
+          <span class="form-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="memo-witnesses">Witnesses Present (0&ndash;20)</label>
+          <input type="number" id="memo-witnesses" name="memo-witnesses" min="0" max="20" required>
+          <span class="form-error" role="alert"></span>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Generate Memorandum</button>
+      </form>
+
+      <div class="memo__output" id="memo-output" aria-live="polite" hidden>
+        <div class="memo-document" id="memo-document">
+          <div class="memo-document__letterhead">
+            <svg class="memo-document__crest" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 4 L58 14 V30 C58 46 47 57 32 60 C17 57 6 46 6 30 V14 Z" fill="none" stroke-width="2.5"/>
+              <text x="32" y="40" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle">T&amp;R</text>
+            </svg>
+            <div class="memo-document__firm-block">
+              <p class="memo-document__firm">Turner &amp; Rhodes</p>
+              <p class="memo-document__firm-sub">Solicitors at Law</p>
+            </div>
+            <p class="memo-document__address">14 Wrenfield Court<br>London WC9 9ZZ</p>
+          </div>
+
+          <h3 class="memo-document__title">MEMORANDUM</h3>
+
+          <p class="memo-document__re" id="memo-re"></p>
+
+          <ol class="memo-document__paras">
+            <li id="memo-para-1"></li>
+            <li id="memo-para-2"></li>
+            <li id="memo-para-3"></li>
+          </ol>
+
+          <p class="memo-document__closing">This memorandum is prepared without prejudice and with complete seriousness.</p>
+
+          <div class="memo-document__signature">
+            <p class="memo-document__sig-date" id="memo-sig-date"></p>
+            <p class="memo-document__sig-rule" aria-hidden="true"></p>
+            <p class="memo-document__sig-name">Turner &amp; Rhodes</p>
+            <p class="memo-document__sig-role">Solicitors at Law</p>
+          </div>
+        </div>
+
+        <div class="memo-actions">
+          <button class="btn btn--primary" type="button" id="memo-copy">Copy to clipboard</button>
+          <button class="btn btn--ghost" type="button" id="memo-print">Print memorandum</button>
+        </div>
+        <p class="memo__copy-note" id="memo-copy-note" hidden>Clipboard access is unavailable in this browser — the memorandum above may be selected and copied by hand, in the traditional manner.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -199,5 +305,6 @@
 </footer>
 
 <script src="js/main.js" defer></script>
+<script src="js/memo.js" defer></script>
 </body>
 </html>

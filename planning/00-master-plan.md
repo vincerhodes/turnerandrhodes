@@ -22,8 +22,9 @@ Decisions locked in with Vince (2026-07-18):
 - CSS custom properties, two themes toggled via `data-theme` on `<html>`, persisted in `localStorage`:
   - **Chambers Dark** (default): navy `#0f1f3d` base, oxblood `#7a1f2b` accent, brass `#b08d3f` accent.
   - **Reading Room Light**: cream `#f4efe4` base, same navy/oxblood/brass accents on light ground.
-- Type: Playfair Display (headings) + Inter (body) via Google Fonts CDN, with system serif/sans fallback
-  stacks so the page still looks acceptable offline.
+- Type: Playfair Display (headings) + Inter (body), self-hosted as variable latin-subset woff2 in
+  `assets/fonts/` via `css/fonts.css` (preloaded, `font-display: swap`) — moved off the Google Fonts
+  CDN in the Phase 2 elevation pass; system serif/sans fallback stacks remain for offline resilience.
 - Motifs: thin brass rule lines, inline-SVG "T&R" crest as favicon/logo mark, CSS-gradient textures
   instead of photos (no image assets to source).
 
@@ -56,6 +57,8 @@ turnerandrhodes/
   team.html
   contact.html
   css/style.css
+  css/fonts.css
+  assets/fonts/
   js/main.js
   js/counters.js
   js/calculator.js
